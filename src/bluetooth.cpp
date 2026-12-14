@@ -1539,7 +1539,7 @@ Task<BluetoothResult<std::vector<GattService>>> Discover(std::shared_ptr<Session
                                             Request{.operation = Operation::Discover, .link = session->id}, options));
   if (!result.Succeeded())
     co_return Result::Failure(std::move(result).Error());
-  if (result.Value().snapshot != session->snapshot)
+  if (result->snapshot != session->snapshot)
     co_return Result::Failure(Error(Code::StaleAttribute, "The discovered GATT snapshot has already changed"));
   co_return Result::Success(Access::MakeGattServices(session, std::move(result).Value()));
 }

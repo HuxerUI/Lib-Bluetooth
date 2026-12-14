@@ -908,7 +908,7 @@ Task<void> ExchangeChunk(BluetoothChannel channel, Bytes payload) {
   auto received = co_await channel.ReadAsync(1024);
   if (!received.Succeeded()) {
     ShowBluetoothError(received.Error());
-  } else if (!received.Value().empty()) {
+  } else if (!received->empty()) {
     ConsumeChunk(std::move(received).Value());
   }
   channel.Close();

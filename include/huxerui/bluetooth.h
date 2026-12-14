@@ -789,7 +789,7 @@ public:
   /// if (opened.Succeeded()) {
   ///   auto channel = std::move(opened).Value();
   ///   auto received = co_await channel.ReadAsync(1024);
-  ///   if (received.Succeeded() && !received.Value().empty())
+  ///   if (received.Succeeded() && !received->empty())
   ///     ConsumeChunk(std::move(received).Value());
   ///   channel.Close();
   /// }
