@@ -28,8 +28,5 @@ int main() {
     const auto src = std::filesystem::path(mcpp::manifest_dir()) / "src";
     mcpp::include_dir(src.string().c_str());
     ConfigureLinuxGlib();
-    return huxerui::rules::configure({
-        .resources = "resources",
-        .resource_namespace = "huxerui_bluetooth",
-    }) ? 0 : 1;
+    return huxerui::rules::configure() ? 0 : 1;
 }
