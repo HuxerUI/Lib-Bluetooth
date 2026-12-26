@@ -14,7 +14,7 @@ id        = "org.huxerui.lib.bluetooth"
 resources = "resources"
 
 [dependencies]
-huxerui.huxerui = "0.9.6"
+huxerui.huxerui = "0.9.7"
 
 [target.'cfg(all(os = "linux", not(env = "android")))'.dependencies]
 compat.bluez = "5.88"
